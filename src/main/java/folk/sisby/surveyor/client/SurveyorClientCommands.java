@@ -9,7 +9,7 @@ import folk.sisby.surveyor.config.SystemMode;
 import folk.sisby.surveyor.landmark.Landmark;
 import folk.sisby.surveyor.landmark.WorldLandmarks;
 import folk.sisby.surveyor.landmark.component.LandmarkComponentTypes;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
@@ -132,7 +132,7 @@ public class SurveyorClientCommands {
 		ClientPlayerEntity player = context.getSource().getPlayer();
 		SurveyorExploration exploration = SurveyorClient.getExploration();
 		try {
-			return executor.execute(WorldSummary.of(context.getSource().getLevel()), player, context.getSource().getLevel(), exploration, t -> context.getSource().sendFeedback(t));
+			return executor.execute(WorldSummary.of(context.getSource().getWorld()), player, context.getSource().getWorld(), exploration, t -> context.getSource().sendFeedback(t));
 		} catch (Exception e) {
 			if (feedback) context.getSource().sendFeedback(Text.literal("Command failed! Check log for details.").formatted(Formatting.RED));
 			if (feedback) Surveyor.LOGGER.error("[Surveyor] Error while executing command: {}", context.getInput(), e);
@@ -150,34 +150,34 @@ public class SurveyorClientCommands {
 
 	public static void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandRegistryAccess registryAccess) {
 		dispatcher.register(
-			ClientCommands.literal("waypointsc")
+			ClientCommandManager.literal("waypointsc")
 				.requires(c -> !c.getClient().isInSingleplayer() && c.getClient().getNetworkHandler().getCommandDispatcher().findNode(List.of("surveyor")) == null)
 				.requires(c -> Surveyor.CONFIG.landmarks != SystemMode.DISABLED)
 				.executes(c -> execute(c, (w, p, sw, e, f) -> getLandmarks(w, e, f, false)))
-				.then(ClientCommands.literal("new")
+				.then(ClientCommandManager.literal("new")
 					.requires(c -> Surveyor.CONFIG.landmarks != SystemMode.FROZEN)
-					.then(ClientCommands.literal("block")
-						.then(ClientCommands.argument("pos", BlockPosArgumentType.blockPos())
+					.then(ClientCommandManager.literal("block")
+						.then(ClientCommandManager.argument("pos", BlockPosArgumentType.blockPos())
 							.executes(c -> execute(c, (w, p, sw, e, f) -> addBlockLandmark(w, sw, f, c.getArgument("pos", DefaultPosArgument.class).toAbsoluteBlockPos(sourceForPos(c.getSource())), false)))
 						)
 					)
 				)
-				.then(ClientCommands.literal("view")
-					.then(ClientCommands.argument("id", IdentifierArgumentType.identifier())
+				.then(ClientCommandManager.literal("view")
+					.then(ClientCommandManager.argument("id", IdentifierArgumentType.identifier())
 						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS) ? null : e).keySet(), false), b))
 						.executes(c -> execute(c, (w, p, sw, e, f) -> viewLandmark(w, f, c.getArgument("id", Identifier.class), false)))
 					)
 				)
-				.then(ClientCommands.literal("raw")
+				.then(ClientCommandManager.literal("raw")
 					.requires(c -> Surveyor.CONFIG.debugCommands)
-					.then(ClientCommands.argument("id", IdentifierArgumentType.identifier())
+					.then(ClientCommandManager.argument("id", IdentifierArgumentType.identifier())
 						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS) ? null : e).keySet(), false), b))
 						.executes(c -> execute(c, (w, p, sw, e, f) -> rawLandmark(w, f, c.getArgument("id", Identifier.class), false)))
 					)
 				)
-				.then(ClientCommands.literal("remove")
+				.then(ClientCommandManager.literal("remove")
 					.requires(c -> Surveyor.CONFIG.landmarks != SystemMode.FROZEN)
-					.then(ClientCommands.argument("id", IdentifierArgumentType.identifier())
+					.then(ClientCommandManager.argument("id", IdentifierArgumentType.identifier())
 						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS) ? null : e).keySet(), false), b))
 						.executes(c -> execute(c, (w, p, sw, e, f) -> removeLandmark(w, f, c.getArgument("id", Identifier.class), false)))
 					)

@@ -434,7 +434,7 @@ public class SurveyorCommands {
 	private static int addIdLandmark(@Nullable ServerPlayerEntity player, Consumer<Text> feedback, ServerWorld world, UUID owner, Identifier id, BlockPos pos, ItemStackArgument stack, Text name, Text lore) {
 		ItemStack icon;
 		try {
-			icon = stack.createStack(1);
+			icon = stack.createStack(1, false);
 		} catch (CommandSyntaxException e) {
 			throw new RuntimeException(e);
 		}

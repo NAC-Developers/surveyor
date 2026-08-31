@@ -28,7 +28,7 @@ public class MixinMinecraftServer implements SurveyorServer {
 		surveyor$summary.loadWorlds();
 	}
 
-	@Inject(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;getHostProfile()Lcom/mojang/authlib/GameProfile;"))
+	@Inject(method = "save", at = @At("RETURN"))
 	private void saveSummary(boolean suppressLogs, boolean flush, boolean force, CallbackInfoReturnable<Boolean> cir) {
 		if (surveyor$summary != null) surveyor$summary.save(force, suppressLogs);
 	}

@@ -123,7 +123,7 @@ public class RegionStructureSummary {
 				NbtList pieceList = new NbtList(summary.getChildren().stream().map(p -> (NbtElement) p.toNbt()).toList());
 				NbtCompound startCompound = new NbtCompound();
 				startCompound.put(KEY_PIECES, pieceList);
-				startsCompound.put("%s,%s".formatted(pos.x(), pos.z()), startCompound);
+				startsCompound.put("%s,%s".formatted(pos.x, pos.z), startCompound);
 			});
 			structureCompound.put(KEY_STARTS, startsCompound);
 			structuresCompound.put(key.getValue().toString(), structureCompound);

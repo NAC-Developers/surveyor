@@ -37,7 +37,7 @@ public class MixinServerPlayerEntity implements SurveyorPlayer {
 	public void writeSurveyorData(WriteView view, CallbackInfo ci) {
 		ServerPlayerEntity self = (ServerPlayerEntity) (Object) this;
 		surveyor$summary.writeNbt(view);
-		ServerSummary.of(((AccessServerPlayerEntity) self).getServer()).updatePlayer(Surveyor.getUuid(self), view, false);
+		ServerSummary.of(((AccessServerPlayerEntity) self).getServer()).updatePlayer(self, false);
 	}
 
 	@Inject(method = "readCustomData", at = @At("TAIL"))

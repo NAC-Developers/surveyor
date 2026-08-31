@@ -45,21 +45,21 @@ public class SurveyorNetworking {
 	};
 
 	public static void init() {
-		PayloadTypeRegistry.serverboundPlay().register(C2SKnownTerrainPacket.ID, C2SKnownTerrainPacket.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(C2SKnownStructuresPacket.ID, C2SKnownStructuresPacket.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(C2SKnownLandmarksPacket.ID, C2SKnownLandmarksPacket.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(SyncLandmarksAddedPacket.ID, SyncLandmarksAddedPacket.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(SyncLandmarksRemovedPacket.ID, SyncLandmarksRemovedPacket.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(SyncLandmarksRequestedPacket.ID, SyncLandmarksRequestedPacket.CODEC);
+		PayloadTypeRegistry.playC2S().register(C2SKnownTerrainPacket.ID, C2SKnownTerrainPacket.CODEC);
+		PayloadTypeRegistry.playC2S().register(C2SKnownStructuresPacket.ID, C2SKnownStructuresPacket.CODEC);
+		PayloadTypeRegistry.playC2S().register(C2SKnownLandmarksPacket.ID, C2SKnownLandmarksPacket.CODEC);
+		PayloadTypeRegistry.playC2S().register(SyncLandmarksAddedPacket.ID, SyncLandmarksAddedPacket.CODEC);
+		PayloadTypeRegistry.playC2S().register(SyncLandmarksRemovedPacket.ID, SyncLandmarksRemovedPacket.CODEC);
+		PayloadTypeRegistry.playC2S().register(SyncLandmarksRequestedPacket.ID, SyncLandmarksRequestedPacket.CODEC);
 
-		PayloadTypeRegistry.clientboundPlay().register(S2CUpdateRegionPacket.ID, S2CUpdateRegionPacket.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(S2CStructuresAddedPacket.ID, S2CStructuresAddedPacket.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(S2CGroupChangedPacket.ID, S2CGroupChangedPacket.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(S2CGroupAmendedPacket.ID, S2CGroupAmendedPacket.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(S2CGroupUpdatedPacket.ID, S2CGroupUpdatedPacket.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(SyncLandmarksAddedPacket.ID, SyncLandmarksAddedPacket.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(SyncLandmarksRemovedPacket.ID, SyncLandmarksRemovedPacket.CODEC);
-		PayloadTypeRegistry.clientboundPlay().register(SyncLandmarksRequestedPacket.ID, SyncLandmarksRequestedPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(S2CUpdateRegionPacket.ID, S2CUpdateRegionPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(S2CStructuresAddedPacket.ID, S2CStructuresAddedPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(S2CGroupChangedPacket.ID, S2CGroupChangedPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(S2CGroupAmendedPacket.ID, S2CGroupAmendedPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(S2CGroupUpdatedPacket.ID, S2CGroupUpdatedPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(SyncLandmarksAddedPacket.ID, SyncLandmarksAddedPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(SyncLandmarksRemovedPacket.ID, SyncLandmarksRemovedPacket.CODEC);
+		PayloadTypeRegistry.playS2C().register(SyncLandmarksRequestedPacket.ID, SyncLandmarksRequestedPacket.CODEC);
 
 		ServerPlayNetworking.registerGlobalReceiver(C2SKnownTerrainPacket.ID, (packet, context) -> handleServer(packet, context, SurveyorNetworking::handleKnownTerrain));
 		ServerPlayNetworking.registerGlobalReceiver(C2SKnownStructuresPacket.ID, (packet, context) -> handleServer(packet, context, SurveyorNetworking::handleKnownStructures));

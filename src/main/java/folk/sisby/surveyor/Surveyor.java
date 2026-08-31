@@ -67,7 +67,7 @@ public class Surveyor implements ModInitializer {
 			for (Structure structure : structureReferences.keySet()) {
 				RegistryKey<Structure> structureKey = structureRegistry.getKey(structure).orElseThrow();
 				for (Long longPos : structureReferences.get(structure)) {
-					ChunkPos startPos = ChunkPos.fromLong(longPos);
+					ChunkPos startPos = new ChunkPos(longPos);
 					if (exploration.exploredStructure(world.getRegistryKey(), structureKey, startPos)) continue;
 					StructureStartSummary start = structures.get(structureKey, startPos);
 					if (start == null) continue;
@@ -76,7 +76,7 @@ public class Surveyor implements ModInitializer {
 							if (piece.getBoundingBox().expand(2).contains(pos)) {
 								exploration.addStructure(world.getRegistryKey(), structureKey, startPos);
 								if (CONFIG.discoveryMessages) {
-									player.sendMessageToClient(Text.literal("Discovered ").append(Text.literal(WordUtils.capitalize(structureKey.getValue().getPath().replace("_", " "))).formatted(Formatting.GREEN)).append(Text.literal(" at ")).append(Text.literal("[%s,%s]".formatted(startPos.x() << 4, startPos.z() << 4)).formatted(Formatting.GOLD)).formatted(Formatting.GRAY), true);
+									player.sendMessageToClient(Text.literal("Discovered ").append(Text.literal(WordUtils.capitalize(structureKey.getValue().getPath().replace("_", " "))).formatted(Formatting.GREEN)).append(Text.literal(" at ")).append(Text.literal("[%s,%s]".formatted(startPos.x << 4, startPos.z << 4)).formatted(Formatting.GOLD)).formatted(Formatting.GRAY), true);
 								}
 								break;
 							}
@@ -96,7 +96,7 @@ public class Surveyor implements ModInitializer {
 	}
 
 	public static ServerPlayerEntity getPlayer(MinecraftServer server, UUID uuid) {
-		return server.getPlayerManager().getPlayer(uuid == ServerSummary.HOST && server.getHostProfile() != null ? server.getHostProfile().id() : uuid);
+		return server.getPlayerManager().getPlayer(ServerSummary.HOST.equals(uuid) && server.getHostProfile() != null ? server.getHostProfile().id() : uuid);
 	}
 
 	static SurveyorExploration explorationForMode(NetworkMode mode, ServerPlayerEntity player) {
@@ -113,8 +113,8 @@ public class Surveyor implements ModInitializer {
 		ServerChunkEvents.CHUNK_LOAD.register(WorldStructures::onChunkLoad);
 		ServerChunkEvents.CHUNK_UNLOAD.register(WorldTerrain::onChunkUnload);
 		ServerTickEvents.END_SERVER_TICK.register(ServerSummary::onTick);
-		ServerTickEvents.END_LEVEL_TICK.register(WorldTerrain::onTick);
-		ServerTickEvents.END_LEVEL_TICK.register((world -> {
+		ServerTickEvents.END_WORLD_TICK.register(WorldTerrain::onTick);
+		ServerTickEvents.END_WORLD_TICK.register((world -> {
 			if ((world.getTime() & 7) != 0) return;
 			for (ServerPlayerEntity player : world.getPlayers()) {
 				checkStructureExploration(world, player, player.getBlockPos());

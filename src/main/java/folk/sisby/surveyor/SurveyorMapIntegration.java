@@ -110,7 +110,7 @@ public class SurveyorMapIntegration {
 			for (int x = 0; x < chunkWidth; x++) {
 				for (int z = 0; z < chunkWidth; z++) {
 					if (explorer || mapState.colors[x * 16 / blocksPerPixel + 128 * z * 16 / blocksPerPixel] != MapColor.CLEAR.id) {
-						ChunkPos chunkPos = ChunkPos.fromBlockPos(new BlockPos(originX + x * 16, 0, originZ + z * 16));
+						ChunkPos chunkPos = new ChunkPos(new BlockPos(originX + x * 16, 0, originZ + z * 16));
 						if (!exploration.exploredChunk(mapState.dimension, chunkPos)) {
 							exploredChunks.add(chunkPos);
 						}
@@ -166,7 +166,7 @@ public class SurveyorMapIntegration {
 		for (int pixelX = 0; pixelX < 128; pixelX++) {
 			for (int pixelZ = 0; pixelZ < 128; pixelZ++) {
 				BlockPos blockPos = new BlockPos((offsetX + pixelZ) * blocksPerPixel, 0, (offsetZ + pixelX) * blocksPerPixel);
-				ChunkPos chunkPos = ChunkPos.fromBlockPos(blockPos);
+				ChunkPos chunkPos = new ChunkPos(blockPos);
 				if (!terrain.contains(chunkPos) || (exploration != null && !exploration.exploredChunk(state.dimension, chunkPos))) continue;
 				LayerSummary.Raw chunk = chunks.computeIfAbsent(chunkPos, k -> terrain.get(k).toSingleLayer(null, null, 999));
 				if (chunk == null) continue;

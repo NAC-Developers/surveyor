@@ -246,10 +246,10 @@ public class SurveyorClient implements ClientModInitializer {
 		ClientChunkEvents.CHUNK_UNLOAD.register((world, chunk) -> {
 			if (!MinecraftClient.getInstance().isInSingleplayer()) WorldTerrain.onChunkUnload(world, chunk);
 		});
-		ClientTickEvents.END_LEVEL_TICK.register((world -> {
+		ClientTickEvents.END_WORLD_TICK.register((world -> {
 			if (MinecraftClient.getInstance().worldRenderer.getCompletedChunkCount() <= 10 || !MinecraftClient.getInstance().worldRenderer.isTerrainRenderComplete()) return;
 			for (WorldChunk chunk : new HashSet<>(LOADING_CHUNKS.get(world.getRegistryKey()))) {
-				WorldTerrain.onChunkLoad(world, chunk, false);
+				WorldTerrain.onChunkLoad(world, chunk);
 				ClientSummary.of(MinecraftClient.getInstance().getNetworkHandler()).personal.addChunk(world.getRegistryKey(), chunk.getPos(), false);
 				LOADING_CHUNKS.remove(world.getRegistryKey(), chunk);
 			}

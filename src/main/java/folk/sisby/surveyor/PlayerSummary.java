@@ -83,13 +83,17 @@ public interface PlayerSummary {
 		}
 
 		public OfflinePlayerSummary(ServerPlayerEntity player) {
+			this(player, true);
+		}
+
+		public OfflinePlayerSummary(ServerPlayerEntity player, boolean online) {
 			this(
 				PlayerSummary.OfflinePlayerSummary.OfflinePlayerExploration.ofMerged(Set.of(SurveyorExploration.of(player))),
 				player.getGameProfile().name(),
 				player.getEntityWorld().getRegistryKey(),
 				player.getEntityPos(),
 				player.getYaw(),
-				true
+				online
 			);
 		}
 
