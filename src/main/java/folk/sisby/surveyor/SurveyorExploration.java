@@ -9,6 +9,7 @@ import folk.sisby.surveyor.config.NetworkMode;
 import folk.sisby.surveyor.landmark.Landmark;
 import folk.sisby.surveyor.landmark.WorldLandmarks;
 import folk.sisby.surveyor.landmark.component.LandmarkComponentTypes;
+import folk.sisby.surveyor.mixin.AccessServerPlayerEntity;
 import folk.sisby.surveyor.util.RegionPos;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongList;
@@ -43,7 +44,7 @@ public interface SurveyorExploration {
 	}
 
 	static SurveyorExploration ofShared(ServerPlayerEntity player) {
-		return ofShared(Surveyor.getUuid(player), player.getServer());
+		return ofShared(Surveyor.getUuid(player), ((AccessServerPlayerEntity) player).getServer());
 	}
 
 	static SurveyorExploration ofShared(UUID player, MinecraftServer server) {

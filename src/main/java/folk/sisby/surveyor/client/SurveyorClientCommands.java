@@ -15,9 +15,11 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.CommandSource;
+import net.minecraft.command.DefaultPermissions;
 import net.minecraft.command.argument.BlockPosArgumentType;
 import net.minecraft.command.argument.DefaultPosArgument;
 import net.minecraft.command.argument.IdentifierArgumentType;
+import net.minecraft.command.permission.PermissionPredicate;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -143,7 +145,7 @@ public class SurveyorClientCommands {
 	}
 
 	private static ServerCommandSource sourceForPos(FabricClientCommandSource source) {
-		return new ServerCommandSource(null, source.getPosition(), source.getRotation(), null, 0, null, null, null, source.getEntity());
+		return new ServerCommandSource(null, source.getPosition(), source.getRotation(), null, PermissionPredicate.NONE, null, null, null, source.getEntity());
 	}
 
 	public static void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandRegistryAccess registryAccess) {
@@ -162,21 +164,21 @@ public class SurveyorClientCommands {
 				)
 				.then(ClientCommandManager.literal("view")
 					.then(ClientCommandManager.argument("id", IdentifierArgumentType.identifier())
-						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.hasPermissionLevel(2) ? null : e).keySet(), false), b))
+						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS) ? null : e).keySet(), false), b))
 						.executes(c -> execute(c, (w, p, sw, e, f) -> viewLandmark(w, f, c.getArgument("id", Identifier.class), false)))
 					)
 				)
 				.then(ClientCommandManager.literal("raw")
 					.requires(c -> Surveyor.CONFIG.debugCommands)
 					.then(ClientCommandManager.argument("id", IdentifierArgumentType.identifier())
-						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.hasPermissionLevel(2) ? null : e).keySet(), false), b))
+						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS) ? null : e).keySet(), false), b))
 						.executes(c -> execute(c, (w, p, sw, e, f) -> rawLandmark(w, f, c.getArgument("id", Identifier.class), false)))
 					)
 				)
 				.then(ClientCommandManager.literal("remove")
 					.requires(c -> Surveyor.CONFIG.landmarks != SystemMode.FROZEN)
 					.then(ClientCommandManager.argument("id", IdentifierArgumentType.identifier())
-						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.hasPermissionLevel(2) ? null : e).keySet(), false), b))
+						.suggests((c, b) -> CommandSource.suggestIdentifiers((Iterable<Identifier>) map(c, (w, p, sw, e, f) -> w.landmarks() == null ? new HashSet<Identifier>() : w.landmarks().asMap(SurveyorClient.getClientUuid(), p.getPermissions().hasPermission(DefaultPermissions.GAMEMASTERS) ? null : e).keySet(), false), b))
 						.executes(c -> execute(c, (w, p, sw, e, f) -> removeLandmark(w, f, c.getArgument("id", Identifier.class), false)))
 					)
 				)

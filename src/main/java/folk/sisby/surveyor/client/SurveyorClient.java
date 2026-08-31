@@ -150,7 +150,7 @@ public class SurveyorClient implements ClientModInitializer {
 	public static UUID getClientUuid() { // UUID needs to always match what the server is using.
 		if (MinecraftClient.getInstance().isIntegratedServerRunning()) return ServerSummary.HOST;
 		GameProfile profile = ((SurveyorNetworkHandler) MinecraftClient.getInstance().getNetworkHandler()).getProfile();
-		return profile.getId();
+		return profile.id();
 	}
 
 	public static ServerWorld stealServerWorld(RegistryKey<World> dimension) {
@@ -174,7 +174,7 @@ public class SurveyorClient implements ClientModInitializer {
 
 	public static boolean canModify(UUID landmarkOwner) {
 		if (MinecraftClient.getInstance().isIntegratedServerRunning()) {
-			return Surveyor.canModify(landmarkOwner, MinecraftClient.getInstance().getServer().getPlayerManager().getPlayer(MinecraftClient.getInstance().player.getGameProfile().getId()));
+			return Surveyor.canModify(landmarkOwner, MinecraftClient.getInstance().getServer().getPlayerManager().getPlayer(MinecraftClient.getInstance().player.getGameProfile().id()));
 		}
 		return landmarkOwner.equals(SurveyorClient.getClientUuid()) || (Surveyor.CONFIG.networking.waypoints.atLeast(NetworkMode.GROUP) && SurveyorClient.getSharedExploration().groupPlayers().contains(landmarkOwner));
 	}

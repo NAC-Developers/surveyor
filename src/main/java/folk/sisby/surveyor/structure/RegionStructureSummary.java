@@ -25,8 +25,6 @@ import net.minecraft.world.gen.structure.Structure;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class RegionStructureSummary {
 	public static final String KEY_STRUCTURES = "structures";

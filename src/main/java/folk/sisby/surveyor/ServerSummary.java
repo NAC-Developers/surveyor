@@ -22,8 +22,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.storage.WriteView;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.WorldSavePath;
 import net.minecraft.nbt.NbtCrashException;
 import net.minecraft.util.math.ChunkPos;
@@ -91,9 +89,9 @@ public final class ServerSummary {
 		Map<UUID, PlayerSummary> offlineSummaries = new ConcurrentHashMap<>();
 
 		NbtCompound hostData = server.getSaveProperties().getPlayerData();
-		UUID hostProfile = Optional.ofNullable(server.getHostProfile()).map(GameProfile::getId).orElse(null);
+		UUID hostProfile = Optional.ofNullable(server.getHostProfile()).map(GameProfile::id).orElse(null);
 		if (hostData != null) {
-			if (hostProfile != null) hostData.putString(PlayerSummary.KEY_USERNAME, server.getHostProfile().getName());
+			if (hostProfile != null) hostData.putString(PlayerSummary.KEY_USERNAME, server.getHostProfile().name());
 			offlineSummaries.put(ServerSummary.HOST, new PlayerSummary.OfflinePlayerSummary(ServerSummary.HOST, hostData, false));
 		}
 
@@ -220,8 +218,9 @@ public final class ServerSummary {
 		offlineSummaries.put(Surveyor.getUuid(player), new PlayerSummary.OfflinePlayerSummary(player));
 	}
 
-	public void updatePlayer(UUID uuid, WriteView view, boolean online) {
-		PlayerSummary newSummary = offlineSummaries.get(uuid);
+	public void updatePlayer(ServerPlayerEntity player, boolean online) {
+		UUID uuid = Surveyor.getUuid(player);
+		PlayerSummary newSummary = new PlayerSummary.OfflinePlayerSummary(player, online);
 		offlineSummaries.put(uuid, newSummary);
 		S2CGroupUpdatedPacket.of(uuid, newSummary).send(null, server, getSharingPlayers(uuid, Surveyor.CONFIG.networking.positions, false)::contains, Surveyor.CONFIG.networking.positions, false);
 	}
